@@ -1,0 +1,160 @@
+
+@baseUrl = http://localhost:3000/api
+
+### ==========================================
+### RESTAURANTS
+### ==========================================
+
+### 1. Get all restaurants
+GET {{baseUrl}}/restaurants
+
+### 2. Get open restaurants
+GET {{baseUrl}}/restaurants/open
+
+### 3. Get restaurant by ID
+GET {{baseUrl}}/restaurants/1
+
+### 4. Get restaurant not found
+GET {{baseUrl}}/restaurants/99
+
+### 5. Filter restaurants by area
+GET {{baseUrl}}/restaurants?area=Bole
+
+### 6. Filter open restaurants
+GET {{baseUrl}}/restaurants?isOpen=true
+
+### 7. Filter closed restaurants
+GET {{baseUrl}}/restaurants?isOpen=false
+
+### 8. Pagination
+GET {{baseUrl}}/restaurants?limit=2
+
+### 9. Second page
+GET {{baseUrl}}/restaurants?limit=2&offset=2
+
+### 10. Sorting
+GET {{baseUrl}}/restaurants?sort=name
+
+### 11. Invalid limit
+GET {{baseUrl}}/restaurants?limit=999
+
+### 12. Invalid area
+GET {{baseUrl}}/restaurants?area=Adama
+
+### 13. Create restaurant
+POST {{baseUrl}}/restaurants
+Content-Type: application/json
+
+{
+  "name": "Sishu",
+  "area": "Kazanchis",
+  "isOpen": true
+}
+
+### ==========================================
+### RESTAURANT SUB-RESOURCES
+### ==========================================
+
+### 14. Get dishes of restaurant 1
+GET {{baseUrl}}/restaurants/1/dishes
+
+### 15. Restaurant does not exist
+GET {{baseUrl}}/restaurants/99/dishes
+
+### 16. Get orders of restaurant 1
+GET {{baseUrl}}/restaurants/1/orders
+
+### 17. Restaurant orders - invalid parent
+GET {{baseUrl}}/restaurants/99/orders
+
+### ==========================================
+### DISHES
+### ==========================================
+
+### 18. Get all dishes
+GET {{baseUrl}}/dishes
+
+### 19. Get dish by ID
+GET {{baseUrl}}/dishes/1
+
+### 20. Filter dishes by restaurant
+GET {{baseUrl}}/dishes?restaurantId=1
+
+### 21. Filter dishes by minimum price
+GET {{baseUrl}}/dishes?minPrice=20000
+
+### 22. Filter dishes by maximum price
+GET {{baseUrl}}/dishes?maxPrice=25000
+
+### 23. Dish pagination
+GET {{baseUrl}}/dishes?limit=2&offset=2
+
+### ==========================================
+### ORDERS
+### ==========================================
+
+### 24. Get all orders
+GET {{baseUrl}}/orders
+
+### 25. Get one order
+GET {{baseUrl}}/orders/1
+
+### 26. Invalid order
+GET {{baseUrl}}/orders/99
+
+### 27. Pending orders
+GET {{baseUrl}}/orders/pending
+
+### 28. Filter by status
+GET {{baseUrl}}/orders?status=PENDING
+
+### 29. Filter by area
+GET {{baseUrl}}/orders?area=Bole
+
+### 30. Filter status and area
+GET {{baseUrl}}/orders?status=PENDING&area=Bole
+
+### 31. Pagination
+GET {{baseUrl}}/orders?limit=5&offset=0
+
+### 32. Second page
+GET {{baseUrl}}/orders?limit=5&offset=5
+
+### 33. Invalid pagination
+GET {{baseUrl}}/orders?limit=999
+
+### 34. Invalid status
+GET {{baseUrl}}/orders?status=COOKING
+
+### 35. Create order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Gizachew",
+  "area": "Bole",
+  "restaurantId": 1,
+  "totalSantim": 25000
+}
+
+### 36. Update order status
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "PREPARING"
+}
+
+### 37. Invalid order status
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "COOKING"
+}
+
+### 38. Cancel pending order
+DELETE {{baseUrl}}/orders/13
+
+### 39. Cancel nonexistent order
+DELETE {{baseUrl}}/orders/99
